@@ -2,7 +2,9 @@
 
 **Tagline:** *Remember the meaning. Find the document.*  
 **Category:** Multilingual Personal Document Intelligence Platform  
-**Competition:** BharatGen Embeddathon 2026 — Techfest 2026-27, IIT Bombay
+**Competition:** BharatGen Embeddathon 2026 — Techfest 2026-27, IIT Bombay  
+**Live Streamlit App:** https://pocketproof-jjnaomytcdragi5zkmhkmg.streamlit.app/  
+**Evaluation Report:** [EVALUATION.md](EVALUATION.md) | **Per-Query Log:** [query_predictions.csv](data/evaluation/query_predictions.csv)
 
 ---
 
@@ -92,7 +94,15 @@ cd frontend
 npm run dev
 ```
 
-- **Frontend UI:** `http://127.0.0.1:5173`
+### Option C: Streamlit UI (Local or Streamlit Community Cloud)
+Live Deployment: https://pocketproof-jjnaomytcdragi5zkmhkmg.streamlit.app/
+
+```powershell
+.\.venv\Scripts\streamlit.exe run streamlit_app.py
+```
+
+- **Streamlit UI (Local):** `http://127.0.0.1:8501`
+- **Frontend UI (React/Vite):** `http://127.0.0.1:5173`
 - **Backend API:** `http://127.0.0.1:8000`
 - **Swagger Docs:** `http://127.0.0.1:8000/docs`
 
