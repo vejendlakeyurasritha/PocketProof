@@ -1,0 +1,121 @@
+query_id,split,query_language,task_type,query,expected_document_ids,model_a_filename_top3,model_b_bm25_top3,model_d_param2_top3,model_a_top1_right,model_b_top1_right,model_d_top1_right
+Q001,test,Telugu,cross_language_retrieval,గత సంవత్సరం నేను ఇంటర్న్‌షిప్ పూర్తి చేసిన సర్టిఫికెట్ ఎక్కడ ఉంది?,DOC001;DOC098,NO_MATCH,DOC053;DOC043,DOC001;DOC035;DOC098,False,False,True
+Q002,test,English,similar_document_confusion,Show me the document proving that I completed my internship last summer.,DOC001;DOC098,DOC002;DOC029;DOC035,DOC003;DOC001;DOC098,DOC035;DOC001;DOC029,False,False,False
+Q003,test,Hindi,cross_language_retrieval,मुझे अपना इंटर्नशिप पूरा करने का प्रमाण पत्र दिखाओ।,DOC001;DOC098,NO_MATCH,DOC015;DOC031;DOC093,DOC001;DOC035;DOC031,False,False,True
+Q004,dev,Telugu,cross_language_retrieval,నాకు ఇంటర్న్‌షిప్ ఆఫర్ లెటర్ కావాలి.,DOC002,NO_MATCH,DOC043,DOC002;DOC013;DOC029,False,False,True
+Q005,test,English,forgotten_filename,Find the offer letter I got before starting my summer software internship.,DOC002,DOC008;DOC024;DOC028,DOC028;DOC002;DOC003,DOC002;DOC028;DOC029,False,False,True
+Q006,dev,Hindi,cross_language_retrieval,मेरी गर्मी की इंटर्नशिप का ऑफर लेटर कहाँ है?,DOC002,NO_MATCH,DOC015;DOC031;DOC093,DOC002;DOC029,False,False,True
+Q007,test,English,similar_document_confusion,Where is the detailed technical report I wrote for my internship project?,DOC003,DOC003;DOC029;DOC035,DOC003;DOC001;DOC098,DOC003;DOC029;DOC001,True,True,True
+Q008,test,Telugu,cross_language_retrieval,ఇంటర్న్‌షిప్‌లో నేను చేసిన ప్రాజెక్ట్ రిపోర్ట్ చూపించు.,DOC003,NO_MATCH,DOC043,DOC003;DOC029;DOC018,False,False,True
+Q009,test,English,similar_document_confusion,Show me the document I received after completing my online Python programming course.,DOC004;DOC100,DOC002;DOC011;DOC012,DOC004;DOC100;DOC011,DOC004;DOC100;DOC015,False,True,True
+Q010,test,Telugu,cross_language_retrieval,ఆన్‌లైన్ పైథాన్ కోర్సు పూర్తి చేసిన సర్టిఫికెట్ ఎక్కడ ఉంది?,DOC004;DOC100,NO_MATCH,NO_MATCH,DOC004;DOC100;DOC015,False,False,True
+Q011,dev,Hindi,cross_language_retrieval,ऑनलाइन पायथन कोर्स पूरा करने का सर्टिफिकेट दिखाओ।,DOC004;DOC100,NO_MATCH,DOC015;DOC031,DOC004;DOC100;DOC015,False,False,True
+Q012,test,English,forgotten_filename,Where is my final semester marksheet?,DOC005,DOC002;DOC006;DOC014,DOC005;DOC020;DOC009,DOC005;DOC014;DOC020,False,True,True
+Q013,test,Telugu,cross_language_retrieval,నా చివరి సెమిస్టర్ మార్కుల జాబితా కావాలి.,DOC005;DOC014,NO_MATCH,DOC014,DOC014;DOC005;DOC020,False,True,True
+Q014,test,Hindi,cross_language_retrieval,मुझे अपनी अंतिम सेमेस्टर की मार्कशीट चाहिए।,DOC005,NO_MATCH,DOC078;DOC044;DOC015,DOC014;DOC005;DOC021,False,False,False
+Q015,test,English,forgotten_filename,Find the receipt for my laptop purchase.,DOC069,DOC078;DOC044;DOC048,DOC069;DOC072;DOC075,DOC078;DOC077;DOC069,False,True,False
+Q016,test,Telugu,cross_language_retrieval,నా ల్యాప్‌టాప్ కొన్న బిల్లు చూపించు.,DOC069;DOC077,NO_MATCH,DOC077;DOC097,DOC077;DOC069;DOC078,False,True,True
+Q017,test,Hindi,cross_language_retrieval,मेरे लैपटॉप की खरीद की रसीद कहाँ है?,DOC069;DOC078,NO_MATCH,DOC078;DOC044;DOC015,DOC078;DOC077;DOC069,False,True,True
+Q018,dev,English,similar_document_confusion,"Show me the warranty card for my ProBook laptop, not the bill.",DOC070,DOC070;DOC077;DOC042,DOC070;DOC074;DOC069,DOC070;DOC069;DOC077,True,True,True
+Q019,test,English,forgotten_filename,Show me the document containing my annual income.,DOC091;DOC090;DOC089,DOC002;DOC089;DOC090,DOC089;DOC090;DOC091,DOC091;DOC090;DOC089,False,True,True
+Q020,test,Telugu,cross_language_retrieval,నా ఆదాయ ధృవపత్రం చూపించు.,DOC091;DOC090;DOC089,NO_MATCH,DOC030,DOC091;DOC093;DOC090,False,False,True
+Q021,test,Hindi,cross_language_retrieval,मेरा आय प्रमाण पत्र दिखाओ।,DOC091;DOC093,NO_MATCH,DOC093;DOC031;DOC015,DOC093;DOC091;DOC089,False,True,True
+Q022,test,English,temporal,Find my current 2026 annual income certificate that is not expired.,DOC091,DOC091;DOC004;DOC016,DOC091;DOC089;DOC090,DOC091;DOC090;DOC089,True,True,True
+Q023,dev,Telugu,temporal,2023 నాటి పాత ఆదాయ ధృవపత్రం చూపించు.,DOC089,DOC089,DOC089;DOC030,DOC089;DOC090;DOC091,True,True,True
+Q024,test,English,paraphrased,Find my previous employment experience certificate.,DOC023,DOC004;DOC030;DOC031,DOC023;DOC033;DOC034,DOC023;DOC030;DOC031,False,True,True
+Q025,test,Telugu,cross_language_retrieval,నా మునుపటి ఉద్యోగ అనుభవ ధృవపత్రం ఎక్కడ ఉంది?,DOC023;DOC030,NO_MATCH,DOC030,DOC030;DOC023;DOC031,False,True,True
+Q026,test,Hindi,cross_language_retrieval,मेरा पिछली नौकरी का अनुभव प्रमाण पत्र कहाँ है?,DOC023;DOC031,NO_MATCH,DOC031;DOC015;DOC093,DOC031;DOC030;DOC023,False,True,True
+Q027,test,English,temporal,Find the bill for my hospital visit last year.,DOC046,DOC046;DOC053;DOC054,DOC046;DOC050;DOC052,DOC054;DOC053;DOC050,True,True,False
+Q028,test,Telugu,cross_language_retrieval,గత సంవత్సరం ఆసుపత్రి బిల్లు ఎక్కడ ఉంది?,DOC046;DOC053,NO_MATCH,DOC053,DOC053;DOC054;DOC050,False,True,True
+Q029,test,Hindi,cross_language_retrieval,पिछले साल के अस्पताल का मेडिकल बिल दिखाओ।,DOC046;DOC054,NO_MATCH,DOC054,DOC054;DOC053;DOC050,False,True,True
+Q030,dev,English,similar_document_confusion,Hospital discharge summary from November 2025.,DOC052,DOC046;DOC052;DOC003,DOC052;DOC046;DOC086,DOC052;DOC046;DOC054,False,True,True
+Q031,test,English,similar_document_confusion,Where is my provisional B.Tech degree certificate?,DOC006,DOC004;DOC100,DOC006;DOC008,DOC006;DOC008;DOC007,False,True,True
+Q032,dev,Telugu,temporal,నా కళాశాల బోనఫైడ్ సర్టిఫికెట్ కావాలి (2026).,DOC007,DOC028;DOC036;DOC047,DOC044;DOC091;DOC085,DOC007;DOC044;DOC016,False,False,True
+Q033,test,English,similar_document_confusion,College bonafide certificate vs admission letter — show me the bonafide student letter.,DOC007,DOC004;DOC008;DOC016,DOC007;DOC008;DOC016,DOC007;DOC016;DOC017,False,True,True
+Q034,test,English,similar_document_confusion,Show me the M.Tech seat allotment and admission letter.,DOC008,DOC008;DOC024;DOC087,DOC008;DOC087;DOC028,DOC008;DOC039;DOC006,True,True,True
+Q035,dev,English,similar_document_confusion,"Find my paid monitor receipt, not the unpaid proforma quotation.",DOC072,DOC072;DOC071;DOC044,DOC071;DOC072;DOC060,DOC071;DOC072;DOC078,True,False,False
+Q036,test,English,similar_document_confusion,Show the active 2026 family health insurance policy document.,DOC056,DOC056;DOC057;DOC058,DOC056;DOC058;DOC057,DOC056;DOC058;DOC057,True,True,True
+Q037,test,Telugu,cross_language_retrieval,నా ఆరోగ్య బీమా ప్రీమియం చెల్లించిన రసీదు చూపించు.,DOC057,NO_MATCH,DOC077;DOC053,DOC057;DOC065;DOC058,False,False,True
+Q038,dev,Hindi,temporal,मेरी पुरानी 2025 की स्वास्थ्य बीमा पॉलिसी जो समाप्त हो चुकी है।,DOC058,DOC003;DOC040;DOC046,DOC015;DOC031;DOC093,DOC058;DOC054;DOC065,False,False,True
+Q039,test,English,temporal,Two wheeler insurance policy that is expiring soon in December 2026.,DOC059,DOC056;DOC028;DOC036,DOC059;DOC007;DOC056,DOC059;DOC058;DOC062,False,True,True
+Q040,test,English,paraphrased,Where is my motorcycle registration RC document?,DOC079,DOC002;DOC079,DOC079;DOC074;DOC007,DOC079;DOC082;DOC083,False,True,True
+Q041,dev,Telugu,temporal,వాహన పొల్యూషన్ PUC సర్టిఫికెట్ కొత్తది కావాలి.,DOC080,DOC080;DOC081,DOC080;DOC081;DOC083,DOC080;DOC081;DOC083,True,True,True
+Q042,test,English,similar_document_confusion,Find my current 11-month house rental lease agreement.,DOC084,DOC084;DOC011;DOC088,DOC084;DOC088;DOC087,DOC084;DOC088;DOC086,True,True,True
+Q043,test,Telugu,cross_language_retrieval,నవంబర్ 2026 ఇంటి అద్దె చెల్లించిన రసీదు చూపించు.,DOC086,DOC028;DOC036;DOC047,DOC077;DOC053,DOC086;DOC085;DOC084,False,False,True
+Q044,dev,Hindi,cross_language_retrieval,अक्टूबर 2026 का किराया भुगतान रसीद दिखाओ।,DOC085,DOC028;DOC036;DOC047,DOC044;DOC078;DOC054,DOC085;DOC086;DOC042,False,False,True
+Q045,test,English,paraphrased,Show me my savings bank statement with IFSC and balance for Q3 2026.,DOC036,DOC036;DOC028;DOC043,DOC036;DOC037;DOC042,DOC036;DOC043;DOC042,True,True,True
+Q046,dev,Telugu,cross_language_retrieval,స్కాలర్‌షిప్ కొరకు బ్యాంక్ పాస్‌బుక్ వివరాలు ఎక్కడ ఉన్నాయి?,DOC037;DOC043,NO_MATCH,DOC043,DOC037;DOC041;DOC043,False,True,True
+Q047,test,English,forgotten_filename,Find my Form 16 tax deduction certificate.,DOC038,DOC004;DOC065;DOC100,DOC038;DOC040,DOC038;DOC040;DOC091,False,True,True
+Q048,test,English,paraphrased,Show me the tuition fee bank challan I paid for M.Tech.,DOC039,DOC039;DOC036;DOC043,DOC039,DOC039;DOC044;DOC008,True,True,True
+Q049,dev,Hindi,cross_language_retrieval,मेरी ट्यूशन फीस जमा करने की रसीद दिखाओ।,DOC039;DOC044,NO_MATCH,DOC044;DOC078;DOC015,DOC044;DOC039;DOC076,False,True,True
+Q050,test,English,temporal,Where is my June 2025 internship stipend payslip?,DOC025,DOC003;DOC029;DOC035,DOC025;DOC026;DOC002,DOC025;DOC026;DOC032,False,True,True
+Q051,test,Hindi,cross_language_retrieval,मार्च 2025 की मेरी सैलरी स्लिप कहाँ है?,DOC027,DOC003;DOC040;DOC046,DOC031;DOC015;DOC078,DOC027;DOC032;DOC025,False,False,True
+Q052,dev,Telugu,cross_language_retrieval,నా రక్త పరీక్ష మరియు విటమిన్ డి ల్యాబ్ రిపోర్ట్ చూపించు.,DOC047,NO_MATCH,DOC014;DOC053,DOC047;DOC055;DOC051,False,False,True
+Q053,test,English,paraphrased,Find my Hepatitis B vaccination certificate.,DOC049,DOC004;DOC049;DOC100,DOC049;DOC006,DOC049;DOC055;DOC047,False,True,True
+Q054,test,English,similar_document_confusion,Where is my university student photo ID card?,DOC066,DOC066;DOC042;DOC067,DOC066;DOC067;DOC068,DOC066;DOC068;DOC007,True,True,True
+Q055,dev,Telugu,cross_language_retrieval,నా అక్టోబర్ నెల కరెంట్ బిల్లు చూపించు.,DOC094;DOC097,NO_MATCH,DOC097;DOC077;DOC053,DOC042;DOC097;DOC094,False,True,False
+Q056,test,Hindi,cross_language_retrieval,मेरा नवंबर 2026 का बिजली का बिल दिखाओ।,DOC095,DOC028;DOC036;DOC047,DOC054;DOC093;DOC015,DOC095;DOC097;DOC094,False,False,True
+Q057,test,Code-Mixed,code_mixed,Mera internship completion certificate kahan save hai?,DOC001;DOC098,DOC004;DOC029;DOC035,DOC001;DOC035;DOC098,DOC001;DOC035;DOC098,False,True,True
+Q058,test,Code-Mixed,code_mixed,Nenu laptop konna GST tax bill kavali.,DOC069,DOC077;DOC046;DOC050,DOC069;DOC073;DOC070,DOC069;DOC077;DOC078,False,True,True
+Q059,dev,Code-Mixed,code_mixed,Last year hospital admission bill aur discharge summary dikhao.,DOC046;DOC052,DOC046;DOC052;DOC053,DOC052;DOC046;DOC050,DOC052;DOC054;DOC046,True,True,True
+Q060,test,Code-Mixed,code_mixed,Naa final semester marksheet PDF ekkada undi?,DOC005,DOC002;DOC006;DOC021,DOC005;DOC020;DOC009,DOC005;DOC010;DOC014,False,True,True
+Q061,test,English,negative_no_match,Find my international scuba diving license from Maldives.,NO_MATCH,NO_MATCH,DOC019;DOC024;DOC085,NO_MATCH,True,False,True
+Q062,test,Telugu,negative_no_match,నా విమాన పైలట్ లైసెన్స్ సర్టిఫికెట్ ఎక్కడ ఉంది?,NO_MATCH,NO_MATCH,NO_MATCH,DOC061,True,True,False
+Q063,test,Hindi,negative_no_match,मेरे क्रिप्टोकरेंसी ट्रेडिंग टैक्स ऑडिट की रिपोर्ट दिखाओ।,NO_MATCH,NO_MATCH,DOC078;DOC044;DOC015,DOC040,True,False,False
+Q064,dev,English,negative_no_match,Show me my pet dog's veterinary microchip registration.,NO_MATCH,NO_MATCH,DOC079;DOC013;DOC074,NO_MATCH,True,False,True
+Q065,test,English,negative_no_match,Find the property sale deed for a villa in Goa.,NO_MATCH,NO_MATCH,DOC088;DOC007;DOC018,DOC088,True,False,False
+Q066,dev,Telugu,negative_no_match,నా పెళ్లి రిజిస్ట్రేషన్ సర్టిఫికెట్ ఎక్కడ ఉంది?,NO_MATCH,NO_MATCH,NO_MATCH,NO_MATCH,True,True,True
+Q067,test,English,paraphrased,Where is my Class 12 senior secondary exam scorecard?,DOC021,DOC012;DOC022,DOC021;DOC022,DOC021;DOC014;DOC022,False,True,True
+Q068,dev,English,temporal,Show me the postgraduate entrance exam rank scorecard from March 2026.,DOC022,DOC022;DOC028;DOC036,DOC022;DOC007;DOC008,DOC022;DOC008;DOC007,True,True,True
+Q069,test,English,paraphrased,Find my SQL database online course certificate.,DOC011,DOC011;DOC004;DOC012,DOC011;DOC004;DOC100,DOC011;DOC015;DOC004,True,True,True
+Q070,dev,English,paraphrased,Show me the faculty recommendation letter for my scholarship.,DOC013,DOC013;DOC008;DOC024,DOC013;DOC028,DOC013;DOC041;DOC008,True,True,True
+Q071,test,English,similar_document_confusion,Where is my smartphone purchase bill?,DOC073,DOC046;DOC050;DOC053,DOC073;DOC074;DOC072,DOC073;DOC077;DOC072,False,True,True
+Q072,dev,English,similar_document_confusion,Find the expired warranty card for my NovaPhone.,DOC074,DOC016;DOC042;DOC058,DOC074;DOC070;DOC068,DOC074;DOC073;DOC070,False,True,True
+Q073,test,English,paraphrased,Show me the education loan sanction letter from the bank.,DOC041,DOC041;DOC008;DOC024,DOC041;DOC098;DOC028,DOC041;DOC039;DOC037,True,True,True
+Q074,test,Telugu,cross_language_retrieval,నా ఫైబర్ ఇంటర్నెట్ బ్రాడ్‌బ్యాండ్ బిల్లు చూపించు.,DOC096,NO_MATCH,DOC097;DOC077;DOC053,DOC096,False,False,True
+Q075,dev,Hindi,cross_language_retrieval,मेरा डोमिसाइल निवास प्रमाण पत्र कहाँ है?,DOC092,NO_MATCH,DOC031;DOC093;DOC015,DOC092,False,False,True
+Q076,test,English,similar_document_confusion,Where is the relieving letter from Kaveri Digital Systems?,DOC024,DOC024;DOC008,DOC024;DOC023;DOC033,DOC024,True,True,True
+Q077,dev,English,temporal,Show me the new 2026 full-time software engineer job offer from IndusGrid.,DOC028,DOC028;DOC023;DOC036,DOC028,DOC028;DOC002;DOC098,True,True,True
+Q078,test,English,temporal,Find my dental clinic payment receipt from April 2026.,DOC048,DOC048;DOC057;DOC028,DOC048;DOC085;DOC086,DOC048;DOC086;DOC057,True,True,True
+Q079,dev,English,paraphrased,Where is my eye checkup spectacle power prescription?,DOC051,DOC051,DOC051,DOC051,True,True,True
+Q080,test,English,similar_document_confusion,Show me the term life insurance policy document.,DOC062,DOC062;DOC063;DOC002,DOC062;DOC063;DOC061,DOC062;DOC063;DOC057,True,True,True
+Q081,test,Telugu,cross_language_retrieval,నా డ్రైవింగ్ లైసెన్స్ రికార్డు ఎక్కడ ఉంది?,DOC082,NO_MATCH,NO_MATCH,DOC082,False,False,True
+Q082,dev,Hindi,cross_language_retrieval,मेरी गाड़ी की सर्विस का बिल दिखाओ।,DOC083,NO_MATCH,DOC054;DOC015;DOC031,DOC083;DOC060,False,False,True
+Q083,test,English,temporal,Find the old hostel room allotment letter from 2024.,DOC087,DOC008;DOC087;DOC016,DOC087;DOC016,DOC087;DOC016;DOC088,False,True,True
+Q084,test,English,paraphrased,Show me my gym membership receipt.,DOC099,DOC099;DOC044;DOC048,DOC099,DOC099,True,True,True
+Q085,dev,English,paraphrased,Find the certificate from the IIT Bombay Techfest workshop.,DOC018,DOC004;DOC018;DOC100,DOC018;DOC001;DOC098,DOC018;DOC006;DOC012,False,True,True
+Q086,test,English,paraphrased,Where is my college transfer and conduct certificate?,DOC017,DOC004;DOC017;DOC100,DOC017;DOC007;DOC016,DOC017;DOC007;DOC019,False,True,True
+Q087,test,English,paraphrased,Show me the library and lab no-dues clearance certificate.,DOC019,DOC019;DOC004;DOC047,DOC019;DOC017;DOC049,DOC019;DOC068;DOC017,True,True,True
+Q088,dev,Telugu,temporal,నా 7వ సెమిస్టర్ మార్కుల జాబితా కావాలి.,DOC009,NO_MATCH,DOC014,DOC009;DOC014;DOC020,False,False,True
+Q089,test,English,paraphrased,Find my fixed deposit renewal advice for INR 1 lakh.,DOC045,DOC045,DOC045;DOC063,DOC045;DOC063;DOC062,True,True,True
+Q090,test,Hindi,cross_language_retrieval,मेरा इनकम टैक्स रिटर्न (ITR) पावती पत्र दिखाओ।,DOC040,DOC040,DOC031;DOC093;DOC015,DOC040;DOC038;DOC091,True,False,True
+Q091,dev,English,temporal,Show me the insurance claim submission acknowledgement from November 2025.,DOC065,DOC003;DOC040;DOC046,DOC065;DOC086;DOC003,DOC065;DOC058;DOC060,False,True,True
+Q092,test,English,temporal,Find the invoice for the technical books I ordered in July 2026.,DOC076,DOC028;DOC036;DOC047,DOC076;DOC007;DOC098,DOC076;DOC071;DOC075,False,True,True
+Q093,test,Telugu,cross_language_retrieval,నా వైర్‌లెస్ హెడ్‌ఫోన్స్ కొన్న బిల్లు చూపించు.,DOC075,NO_MATCH,DOC097;DOC077;DOC053,DOC075;DOC073;DOC072,False,False,True
+Q094,dev,English,similar_document_confusion,Find Rohan Mehta's internship completion certificate.,DOC035,DOC004;DOC029;DOC035,DOC035;DOC001;DOC098,DOC035;DOC001;DOC098,False,True,True
+Q095,test,English,similar_document_confusion,Show me my manager's internship performance evaluation letter.,DOC029,DOC008;DOC024;DOC029,DOC029;DOC013;DOC002,DOC029;DOC003;DOC035,False,True,True
+Q096,test,Hindi,cross_language_retrieval,मेरी नवंबर 2026 की ब्रॉडबैंड इंटरनेट बिल कहाँ है?,DOC096,DOC028;DOC036;DOC047,DOC093;DOC054;DOC044,DOC096;DOC042;DOC095,False,False,True
+Q097,dev,English,paraphrased,Find the React and TypeScript bootcamp completion certificate.,DOC012,DOC004;DOC100,DOC012;DOC001;DOC098,DOC012;DOC004;DOC018,False,True,True
+Q098,test,English,temporal,Where is my October 2026 credit card billing summary?,DOC042,DOC042;DOC028;DOC036,DOC042;DOC085;DOC007,DOC042;DOC085;DOC094,True,True,True
+Q099,test,English,temporal,Show me my pharmacy bill for medicines bought in November 2025.,DOC050,DOC046;DOC050;DOC003,DOC050;DOC052;DOC086,DOC054;DOC050;DOC053,False,True,False
+Q100,dev,Telugu,cross_language_retrieval,నాకు వార్షిక ఆరోగ్య పరీక్ష (preventive health checkup) రిపోర్ట్ కావాలి.,DOC055,DOC051;DOC055;DOC056,DOC055,DOC055;DOC049;DOC051,False,True,True
+Q101,test,English,temporal,Show me my July 2025 internship stipend slip.,DOC026,DOC003;DOC025;DOC026,DOC026;DOC025;DOC002,DOC026;DOC025;DOC032,False,True,True
+Q102,dev,English,paraphrased,Find my spot award appreciation letter from Kaveri Digital Systems.,DOC033,DOC008;DOC024;DOC033,DOC033;DOC024;DOC023,DOC033;DOC024;DOC023,False,True,True
+Q103,test,English,paraphrased,Where is the confidentiality NDA agreement I signed for my internship?,DOC034,DOC034;DOC029;DOC035,DOC034;DOC001;DOC098,DOC034,True,True,True
+Q104,test,English,temporal,Show me the expired 2024 college bonafide certificate.,DOC016,DOC016;DOC004;DOC058,DOC016;DOC007;DOC090,DOC016;DOC007;DOC068,True,True,True
+Q105,dev,English,temporal,Find my 2024 annual family income certificate.,DOC090,DOC090;DOC004;DOC016,DOC090;DOC089;DOC091,DOC090;DOC091;DOC089,True,True,True
+Q106,test,English,temporal,Show me the flight travel insurance certificate from November 2026.,DOC061,DOC061;DOC004;DOC028,DOC061;DOC086;DOC007,DOC061;DOC056;DOC059,True,True,True
+Q107,test,English,similar_document_confusion,Where is the premium payment receipt for my two-wheeler motor insurance?,DOC060,DOC060;DOC057;DOC044,DOC060;DOC057;DOC059,DOC060;DOC059;DOC083,True,True,True
+Q108,dev,English,paraphrased,Find my student campus accident insurance certificate.,DOC064,DOC004;DOC061;DOC064,DOC064;DOC061;DOC007,DOC064;DOC066;DOC007,False,True,True
+Q109,test,English,temporal,Show me the previous rental lease agreement that expired in May 2026.,DOC088,DOC084;DOC088;DOC016,DOC088;DOC084;DOC007,DOC088;DOC084;DOC086,False,True,True
+Q110,test,English,similar_document_confusion,Where is my fictional demo citizen identity card?,DOC067,DOC067;DOC042;DOC066,DOC067;DOC066;DOC068,DOC067;DOC066;DOC068,True,True,True
+Q111,dev,Code-Mixed,code_mixed,2026 family health policy ka document aur receipt dono mein se policy dikhao.,DOC056,DOC056;DOC057;DOC058,DOC056;DOC058;DOC057,DOC056;DOC057;DOC058,True,True,True
+Q112,test,Code-Mixed,code_mixed,Naa 2026 income certificate renewal ayyindi ekkada undi?,DOC091,DOC091;DOC004;DOC028,DOC091;DOC089;DOC090,DOC091;DOC093;DOC090,True,True,True
+Q113,test,Code-Mixed,code_mixed,College admission letter aur fee challan mein se fee challan dikhao.,DOC039,DOC039;DOC008;DOC024,DOC039;DOC008,DOC039;DOC044;DOC017,True,True,True
+Q114,dev,English,temporal,Show me my Semester VI university marksheet.,DOC010,DOC014;DOC021,DOC010;DOC005;DOC020,DOC010;DOC005;DOC020,False,True,True
+Q115,test,English,temporal,Find my Semester V university marksheet.,DOC020,DOC014;DOC021,DOC020;DOC005;DOC009,DOC020;DOC005;DOC009,False,True,True
+Q116,test,English,temporal,Show me the expired 2025 vehicle PUC certificate.,DOC081,DOC081;DOC058;DOC088,DOC081;DOC080;DOC079,DOC081;DOC080;DOC060,True,True,True
+Q117,dev,English,similar_document_confusion,Where is my term life insurance annual premium receipt?,DOC063,DOC063;DOC057;DOC060,DOC063;DOC057;DOC062,DOC063;DOC062;DOC057,True,True,True
+Q118,test,English,temporal,Find my expired undergraduate library ID badge.,DOC068,DOC068;DOC016;DOC058,DOC068,DOC068;DOC016;DOC019,True,True,True
+Q119,test,English,negative_no_match,Show me my patent registration certificate for a solar drone.,NO_MATCH,DOC004;DOC100,DOC079;DOC081;DOC080,DOC080;DOC074;DOC079,False,False,False
+Q120,test,Telugu,negative_no_match,నాకు అంతర్జాతీయ క్రికెట్ స్టేడియం టికెట్ బిల్లు కావాలి.,NO_MATCH,NO_MATCH,DOC097;DOC077;DOC053,NO_MATCH,True,False,True

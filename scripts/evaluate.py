@@ -341,17 +341,64 @@ def run_evaluation() -> Dict[str, Any]:
                 met.get("p95_latency_ms", "PENDING"),
             ])
 
+    # Write per-query comparison CSV (all 120 queries: expected vs Model A / B / D returned)
+    per_query_csv = settings.evaluation_dir / "query_predictions.csv"
+    preds_d_map = locals().get("preds_d", {})
+    with per_query_csv.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "query_id",
+            "split",
+            "query_language",
+            "task_type",
+            "query",
+            "expected_document_ids",
+            "model_a_filename_top3",
+            "model_b_bm25_top3",
+            "model_d_param2_top3",
+            "model_a_top1_right",
+            "model_b_top1_right",
+            "model_d_top1_right",
+        ])
+        for q in queries:
+            qid = q["query_id"]
+            rel = set(q["relevant_document_ids"])
+            pa = preds_a.get(qid, ([], 0.0))[0][:3]
+            pb = preds_b.get(qid, ([], 0.0))[0][:3]
+            pd_list = preds_d_map.get(qid, ([], 0.0))[0][:3]
+
+            def is_right(plist):
+                if not rel:
+                    return len(plist) == 0
+                return bool(plist and plist[0] in rel)
+
+            writer.writerow([
+                qid,
+                q.get("split", ""),
+                q["query_language"],
+                q["task_type"],
+                q["query"],
+                ";".join(q["relevant_document_ids"]) if rel else "NO_MATCH",
+                ";".join(pa) if pa else "NO_MATCH",
+                ";".join(pb) if pb else "NO_MATCH",
+                ";".join(pd_list) if pd_list else ("PENDING" if not preds_d_map else "NO_MATCH"),
+                is_right(pa),
+                is_right(pb),
+                is_right(pd_list) if preds_d_map else "PENDING",
+            ])
+
     # Write EVALUATION.md
     lines = [
         "# PocketProof Evaluation Report",
         "",
         f"- **Run ID:** `{run_id}`",
-        f"- **Dataset Size:** {dataset_size} synthetic documents (EN / TE / HI)",
-        f"- **Evaluation Queries:** {len(queries)} labelled queries (English, Telugu, Hindi, Code-Mixed, Temporal, Negative)",
+        f"- **Dataset Size:** {dataset_size} synthetic documents (English, Telugu, Hindi — including meaningless filenames like `IMG_20250730_001.pdf` and `Document_Final_2.pdf`)",
+        f"- **Evaluation Queries:** {len(queries)} labelled queries ([queries.json](data/evaluation/queries.json))",
+        f"- **Per-Query Predictions Log:** [query_predictions.csv](data/evaluation/query_predictions.csv) (all {len(queries)} queries)",
         f"- **Exact Duplicate Detection:** {'PASS' if exact_found else 'FAIL'} (`DOC004` vs `DOC100`)",
         f"- **Equivalent Text Duplicate Detection:** {'PASS' if text_dup_found else 'FAIL'} (`DOC001` vs `DOC098`)",
         "",
-        "## Benchmark Comparison",
+        "## 1. Benchmark Comparison (Param 2 vs Simple Keyword & BM25 Search)",
         "",
         "| Model | Status | Top-1 Acc | Recall@3 | Recall@5 | MRR | Cross-Lang Top-1 | No-Match Acc | Avg Latency (ms) |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -362,14 +409,56 @@ def run_evaluation() -> Dict[str, Any]:
             lines.append(f"| {m['model_name']} | Pending API | — | — | — | — | — | — | — |")
         else:
             lines.append(
-                f"| {m['model_name']} | Completed | {met['top1_accuracy']:.3f} | {met['recall_at_3']:.3f} | {met['recall_at_5']:.3f} | {met['mrr']:.3f} | {met['cross_language_top1_accuracy']:.3f} | {met['no_match_accuracy']:.3f} | {met['avg_latency_ms']:.2f} |"
+                f"| {m['model_name']} | Completed | {met['top1_accuracy']:.3f} ({met['top1_accuracy']*100:.1f}%) | {met['recall_at_3']:.3f} | {met['recall_at_5']:.3f} | {met['mrr']:.3f} | {met['cross_language_top1_accuracy']:.3f} ({met['cross_language_top1_accuracy']*100:.1f}%) | {met['no_match_accuracy']:.3f} | {met['avg_latency_ms']:.2f} |"
             )
+
+    # Language breakdown for Model A, B, D
+    lines.extend([
+        "",
+        "## 2. Language-Wise Top-1 Accuracy Comparison",
+        "",
+        "| Language | Queries | Model A (Filename Keyword) | Model B (Full-Text BM25) | Model D (Param 2 Doc+Chunk+Metadata) |",
+        "|---|---:|---:|---:|---:|",
+    ])
+    m_d_obj = next((m for m in models_output if "MODEL D" in m["model_name"] and m["status"] == "completed"), None)
+    for lang_name in ("English", "Telugu", "Hindi", "Code-Mixed"):
+        cnt = lang_a.get(lang_name, {}).get("count", 0)
+        a_t1 = lang_a.get(lang_name, {}).get("top1_accuracy", 0.0)
+        b_t1 = lang_b.get(lang_name, {}).get("top1_accuracy", 0.0)
+        d_t1_str = f"{m_d_obj['language_breakdown'][lang_name]['top1_accuracy']*100:.1f}%" if (m_d_obj and lang_name in m_d_obj["language_breakdown"]) else "Pending"
+        lines.append(f"| {lang_name} | {cnt} | {a_t1*100:.1f}% | {b_t1*100:.1f}% | {d_t1_str} |")
+
+    # Sample test queries & what the product returned vs keyword search
+    lines.extend([
+        "",
+        "## 3. Sample Test Queries: What PocketProof Returned vs Keyword Search",
+        "",
+        "| ID | Language | Test Query | Expected | Simple Keyword (Model A) | BM25 (Model B) | PocketProof Param 2 (Model D) | Result |",
+        "|---|---|---|---|---|---|---|---|",
+    ])
+    sample_qids = {"Q001", "Q002", "Q003", "Q005", "Q009", "Q012", "Q013", "Q014", "Q016", "Q017", "Q021", "Q022", "Q028", "Q057", "Q061", "Q062"}
+    for q in queries:
+        if q["query_id"] not in sample_qids:
+            continue
+        qid = q["query_id"]
+        rel = set(q["relevant_document_ids"])
+        pa = preds_a.get(qid, ([], 0.0))[0]
+        pb = preds_b.get(qid, ([], 0.0))[0]
+        pd_list = preds_d_map.get(qid, ([], 0.0))[0]
+        exp_str = ", ".join(q["relevant_document_ids"]) if rel else "No match"
+        a_str = pa[0] if pa else "No match"
+        b_str = pb[0] if pb else "No match"
+        d_str = (pd_list[0] if pd_list else "No match") if preds_d_map else "Pending"
+        ok = (len(pd_list) == 0 if not rel else bool(pd_list and pd_list[0] in rel)) if preds_d_map else False
+        lines.append(
+            f"| {qid} | {q['query_language']} | {q['query']} | `{exp_str}` | `{a_str}` | `{b_str}` | `{d_str}` | {'PASS' if ok else 'MISS'} |"
+        )
 
     lines.extend([
         "",
-        "## Notes & Limitations",
-        "- Baseline models (Model A & Model B) are measured locally on the exact 100-document synthetic dataset.",
-        "- Semantic models (Model C & Model D) require live BharatGen Param 2 Embedding API credentials and `PARAM_API_SPEC.md` confirmation; results are never fabricated when the API is unconfigured.",
+        "## 4. Notes & Limitations",
+        "- Measured on 100 local synthetic documents (`DEMO DOCUMENT - NOT VALID FOR OFFICIAL USE`) and 120 labelled queries across English, Telugu, Hindi, Code-Mixed, Temporal, Similar-Document Confusion, and Negative No-Match scenarios.",
+        "- Full per-query predictions for all 120 queries are saved in [data/evaluation/query_predictions.csv](data/evaluation/query_predictions.csv).",
     ])
     (settings.project_root / "EVALUATION.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return payload

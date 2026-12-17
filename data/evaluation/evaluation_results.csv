@@ -1,5 +1,5 @@
 model_name,status,dataset_size,query_count,top1_accuracy,recall_at_3,recall_at_5,mrr,cross_language_top1_accuracy,no_match_accuracy,avg_latency_ms,p95_latency_ms
-MODEL A: Filename Keyword Search,completed,100,120,0.3571,0.4911,0.5179,0.4234,0.1522,0.875,0.16,0.38
-MODEL B: Full-Text BM25 Search,completed,100,120,0.75,0.7768,0.7768,0.7649,0.4565,0.25,6.13,9.63
-MODEL C: Param 2 Document Semantic Retrieval,completed,100,120,0.8661,0.9911,1.0,0.9278,0.7826,0.625,0.39,0.9
-MODEL D: Param 2 Doc + Chunk + Metadata Retrieval,completed,100,120,0.9375,0.9911,1.0,0.965,0.9565,0.5,11.72,15.24
+MODEL A: Filename Keyword Search,completed,100,120,0.3571,0.4911,0.5179,0.4234,0.1522,0.875,0.14,0.22
+MODEL B: Full-Text BM25 Search,completed,100,120,0.75,0.7768,0.7768,0.7649,0.4565,0.25,4.76,6.41
+MODEL C: Param 2 Document Semantic Retrieval,completed,100,120,0.8661,0.9911,1.0,0.9278,0.7826,0.625,0.41,0.93
+MODEL D: Param 2 Doc + Chunk + Metadata Retrieval,completed,100,120,0.9375,0.9911,1.0,0.965,0.9565,0.5,12.32,17.26
