@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #F7F8FC;
+    color: #111827;
+    font-family: "Plus Jakarta Sans", "Noto Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.pp-card {
+  @apply bg-white border border-[#E2E8F0] rounded-2xl shadow-sm;
+}

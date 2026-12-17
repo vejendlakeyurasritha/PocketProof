@@ -1,0 +1,752 @@
+{
+  "run_id": "eval-20261217T104935Z-ff26dc",
+  "generated_at": "2026-12-17T10:49:37.668991+00:00",
+  "dataset_size": 100,
+  "query_count": 120,
+  "duplicate_checks": {
+    "exact_file_duplicate_detected": true,
+    "equivalent_text_duplicate_detected": true,
+    "total_groups_detected": 24
+  },
+  "readiness_check": {
+    "task": "Scholarship Application",
+    "mode": "param2_semantic",
+    "confirmed_required": 6,
+    "total_required": 6,
+    "readiness_percentage": 100.0
+  },
+  "models": [
+    {
+      "model_name": "MODEL A: Filename Keyword Search",
+      "status": "completed",
+      "dataset_size": 100,
+      "query_count": 120,
+      "metrics": {
+        "top1_accuracy": 0.3571,
+        "recall_at_3": 0.4911,
+        "recall_at_5": 0.5179,
+        "mrr": 0.4234,
+        "cross_language_top1_accuracy": 0.1522,
+        "no_match_accuracy": 0.875,
+        "avg_latency_ms": 0.16,
+        "p95_latency_ms": 0.38,
+        "positive_queries": 112,
+        "negative_queries": 8
+      },
+      "language_breakdown": {
+        "Telugu": {
+          "count": 22,
+          "top1_accuracy": 0.0909,
+          "recall_at_3": 0.1364,
+          "mrr": 0.1136
+        },
+        "English": {
+          "count": 66,
+          "top1_accuracy": 0.5,
+          "recall_at_3": 0.7121,
+          "mrr": 0.5972
+        },
+        "Hindi": {
+          "count": 17,
+          "top1_accuracy": 0.0588,
+          "recall_at_3": 0.0588,
+          "mrr": 0.0735
+        },
+        "Code-Mixed": {
+          "count": 7,
+          "top1_accuracy": 0.5714,
+          "recall_at_3": 0.5714,
+          "mrr": 0.6071
+        }
+      },
+      "failure_examples": [
+        {
+          "query_id": "Q001",
+          "query": "గత సంవత్సరం నేను ఇంటర్న్‌షిప్ పూర్తి చేసిన సర్టిఫికెట్ ఎక్కడ ఉంది?",
+          "language": "Telugu",
+          "expected": [
+            "DOC001",
+            "DOC098"
+          ],
+          "predicted": [],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q002",
+          "query": "Show me the document proving that I completed my internship last summer.",
+          "language": "English",
+          "expected": [
+            "DOC001",
+            "DOC098"
+          ],
+          "predicted": [
+            "DOC002",
+            "DOC029",
+            "DOC035"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q003",
+          "query": "मुझे अपना इंटर्नशिप पूरा करने का प्रमाण पत्र दिखाओ।",
+          "language": "Hindi",
+          "expected": [
+            "DOC001",
+            "DOC098"
+          ],
+          "predicted": [],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q004",
+          "query": "నాకు ఇంటర్న్‌షిప్ ఆఫర్ లెటర్ కావాలి.",
+          "language": "Telugu",
+          "expected": [
+            "DOC002"
+          ],
+          "predicted": [],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q005",
+          "query": "Find the offer letter I got before starting my summer software internship.",
+          "language": "English",
+          "expected": [
+            "DOC002"
+          ],
+          "predicted": [
+            "DOC008",
+            "DOC024",
+            "DOC028"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q006",
+          "query": "मेरी गर्मी की इंटर्नशिप का ऑफर लेटर कहाँ है?",
+          "language": "Hindi",
+          "expected": [
+            "DOC002"
+          ],
+          "predicted": [],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q008",
+          "query": "ఇంటర్న్‌షిప్‌లో నేను చేసిన ప్రాజెక్ట్ రిపోర్ట్ చూపించు.",
+          "language": "Telugu",
+          "expected": [
+            "DOC003"
+          ],
+          "predicted": [],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q009",
+          "query": "Show me the document I received after completing my online Python programming course.",
+          "language": "English",
+          "expected": [
+            "DOC004",
+            "DOC100"
+          ],
+          "predicted": [
+            "DOC002",
+            "DOC011",
+            "DOC012"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q010",
+          "query": "ఆన్‌లైన్ పైథాన్ కోర్సు పూర్తి చేసిన సర్టిఫికెట్ ఎక్కడ ఉంది?",
+          "language": "Telugu",
+          "expected": [
+            "DOC004",
+            "DOC100"
+          ],
+          "predicted": [],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q011",
+          "query": "ऑनलाइन पायथन कोर्स पूरा करने का सर्टिफिकेट दिखाओ।",
+          "language": "Hindi",
+          "expected": [
+            "DOC004",
+            "DOC100"
+          ],
+          "predicted": [],
+          "reason": "Expected document not ranked Top-1"
+        }
+      ],
+      "conditions": {
+        "split": "all (dev+test)",
+        "param2_used": false
+      }
+    },
+    {
+      "model_name": "MODEL B: Full-Text BM25 Search",
+      "status": "completed",
+      "dataset_size": 100,
+      "query_count": 120,
+      "metrics": {
+        "top1_accuracy": 0.75,
+        "recall_at_3": 0.7768,
+        "recall_at_5": 0.7768,
+        "mrr": 0.7649,
+        "cross_language_top1_accuracy": 0.4565,
+        "no_match_accuracy": 0.25,
+        "avg_latency_ms": 6.13,
+        "p95_latency_ms": 9.63,
+        "positive_queries": 112,
+        "negative_queries": 8
+      },
+      "language_breakdown": {
+        "Telugu": {
+          "count": 22,
+          "top1_accuracy": 0.4091,
+          "recall_at_3": 0.4091,
+          "mrr": 0.4167
+        },
+        "English": {
+          "count": 66,
+          "top1_accuracy": 0.9545,
+          "recall_at_3": 1.0,
+          "mrr": 0.9773
+        },
+        "Hindi": {
+          "count": 17,
+          "top1_accuracy": 0.2941,
+          "recall_at_3": 0.2941,
+          "mrr": 0.2941
+        },
+        "Code-Mixed": {
+          "count": 7,
+          "top1_accuracy": 1.0,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "failure_examples": [
+        {
+          "query_id": "Q001",
+          "query": "గత సంవత్సరం నేను ఇంటర్న్‌షిప్ పూర్తి చేసిన సర్టిఫికెట్ ఎక్కడ ఉంది?",
+          "language": "Telugu",
+          "expected": [
+            "DOC001",
+            "DOC098"
+          ],
+          "predicted": [
+            "DOC053",
+            "DOC043"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q002",
+          "query": "Show me the document proving that I completed my internship last summer.",
+          "language": "English",
+          "expected": [
+            "DOC001",
+            "DOC098"
+          ],
+          "predicted": [
+            "DOC003",
+            "DOC001",
+            "DOC098"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q003",
+          "query": "मुझे अपना इंटर्नशिप पूरा करने का प्रमाण पत्र दिखाओ।",
+          "language": "Hindi",
+          "expected": [
+            "DOC001",
+            "DOC098"
+          ],
+          "predicted": [
+            "DOC015",
+            "DOC031",
+            "DOC093"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q004",
+          "query": "నాకు ఇంటర్న్‌షిప్ ఆఫర్ లెటర్ కావాలి.",
+          "language": "Telugu",
+          "expected": [
+            "DOC002"
+          ],
+          "predicted": [
+            "DOC043"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q005",
+          "query": "Find the offer letter I got before starting my summer software internship.",
+          "language": "English",
+          "expected": [
+            "DOC002"
+          ],
+          "predicted": [
+            "DOC028",
+            "DOC002",
+            "DOC003"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q006",
+          "query": "मेरी गर्मी की इंटर्नशिप का ऑफर लेटर कहाँ है?",
+          "language": "Hindi",
+          "expected": [
+            "DOC002"
+          ],
+          "predicted": [
+            "DOC015",
+            "DOC031",
+            "DOC093"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q008",
+          "query": "ఇంటర్న్‌షిప్‌లో నేను చేసిన ప్రాజెక్ట్ రిపోర్ట్ చూపించు.",
+          "language": "Telugu",
+          "expected": [
+            "DOC003"
+          ],
+          "predicted": [
+            "DOC043"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q010",
+          "query": "ఆన్‌లైన్ పైథాన్ కోర్సు పూర్తి చేసిన సర్టిఫికెట్ ఎక్కడ ఉంది?",
+          "language": "Telugu",
+          "expected": [
+            "DOC004",
+            "DOC100"
+          ],
+          "predicted": [],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q011",
+          "query": "ऑनलाइन पायथन कोर्स पूरा करने का सर्टिफिकेट दिखाओ।",
+          "language": "Hindi",
+          "expected": [
+            "DOC004",
+            "DOC100"
+          ],
+          "predicted": [
+            "DOC015",
+            "DOC031"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q014",
+          "query": "मुझे अपनी अंतिम सेमेस्टर की मार्कशीट चाहिए।",
+          "language": "Hindi",
+          "expected": [
+            "DOC005"
+          ],
+          "predicted": [
+            "DOC078",
+            "DOC044",
+            "DOC015"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        }
+      ],
+      "conditions": {
+        "split": "all (dev+test)",
+        "param2_used": false
+      }
+    },
+    {
+      "model_name": "MODEL C: Param 2 Document Semantic Retrieval",
+      "status": "completed",
+      "dataset_size": 100,
+      "query_count": 120,
+      "metrics": {
+        "top1_accuracy": 0.8661,
+        "recall_at_3": 0.9911,
+        "recall_at_5": 1.0,
+        "mrr": 0.9278,
+        "cross_language_top1_accuracy": 0.7826,
+        "no_match_accuracy": 0.625,
+        "avg_latency_ms": 0.39,
+        "p95_latency_ms": 0.9,
+        "positive_queries": 112,
+        "negative_queries": 8
+      },
+      "language_breakdown": {
+        "Telugu": {
+          "count": 22,
+          "top1_accuracy": 0.8182,
+          "recall_at_3": 1.0,
+          "mrr": 0.9091
+        },
+        "English": {
+          "count": 66,
+          "top1_accuracy": 0.9242,
+          "recall_at_3": 0.9848,
+          "mrr": 0.9533
+        },
+        "Hindi": {
+          "count": 17,
+          "top1_accuracy": 0.8235,
+          "recall_at_3": 1.0,
+          "mrr": 0.9118
+        },
+        "Code-Mixed": {
+          "count": 7,
+          "top1_accuracy": 0.5714,
+          "recall_at_3": 1.0,
+          "mrr": 0.7857
+        }
+      },
+      "failure_examples": [
+        {
+          "query_id": "Q001",
+          "query": "గత సంవత్సరం నేను ఇంటర్న్‌షిప్ పూర్తి చేసిన సర్టిఫికెట్ ఎక్కడ ఉంది?",
+          "language": "Telugu",
+          "expected": [
+            "DOC001",
+            "DOC098"
+          ],
+          "predicted": [
+            "DOC035",
+            "DOC001",
+            "DOC098"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q002",
+          "query": "Show me the document proving that I completed my internship last summer.",
+          "language": "English",
+          "expected": [
+            "DOC001",
+            "DOC098"
+          ],
+          "predicted": [
+            "DOC029",
+            "DOC035",
+            "DOC003"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q003",
+          "query": "मुझे अपना इंटर्नशिप पूरा करने का प्रमाण पत्र दिखाओ।",
+          "language": "Hindi",
+          "expected": [
+            "DOC001",
+            "DOC098"
+          ],
+          "predicted": [
+            "DOC035",
+            "DOC098",
+            "DOC001"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q006",
+          "query": "मेरी गर्मी की इंटर्नशिप का ऑफर लेटर कहाँ है?",
+          "language": "Hindi",
+          "expected": [
+            "DOC002"
+          ],
+          "predicted": [
+            "DOC029",
+            "DOC002"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q014",
+          "query": "मुझे अपनी अंतिम सेमेस्टर की मार्कशीट चाहिए।",
+          "language": "Hindi",
+          "expected": [
+            "DOC005"
+          ],
+          "predicted": [
+            "DOC014",
+            "DOC005",
+            "DOC021"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q015",
+          "query": "Find the receipt for my laptop purchase.",
+          "language": "English",
+          "expected": [
+            "DOC069"
+          ],
+          "predicted": [
+            "DOC078",
+            "DOC077",
+            "DOC069"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q019",
+          "query": "Show me the document containing my annual income.",
+          "language": "English",
+          "expected": [
+            "DOC089",
+            "DOC090",
+            "DOC091"
+          ],
+          "predicted": [
+            "DOC093",
+            "DOC091",
+            "DOC090"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q020",
+          "query": "నా ఆదాయ ధృవపత్రం చూపించు.",
+          "language": "Telugu",
+          "expected": [
+            "DOC089",
+            "DOC090",
+            "DOC091"
+          ],
+          "predicted": [
+            "DOC093",
+            "DOC091",
+            "DOC040"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q027",
+          "query": "Find the bill for my hospital visit last year.",
+          "language": "English",
+          "expected": [
+            "DOC046"
+          ],
+          "predicted": [
+            "DOC054",
+            "DOC053",
+            "DOC046"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q028",
+          "query": "గత సంవత్సరం ఆసుపత్రి బిల్లు ఎక్కడ ఉంది?",
+          "language": "Telugu",
+          "expected": [
+            "DOC046",
+            "DOC053"
+          ],
+          "predicted": [
+            "DOC054",
+            "DOC053",
+            "DOC046"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        }
+      ],
+      "conditions": {
+        "split": "all (dev+test)",
+        "param2_used": true,
+        "model_id": "param2-embedding"
+      }
+    },
+    {
+      "model_name": "MODEL D: Param 2 Doc + Chunk + Metadata Retrieval",
+      "status": "completed",
+      "dataset_size": 100,
+      "query_count": 120,
+      "metrics": {
+        "top1_accuracy": 0.9375,
+        "recall_at_3": 0.9911,
+        "recall_at_5": 1.0,
+        "mrr": 0.965,
+        "cross_language_top1_accuracy": 0.9565,
+        "no_match_accuracy": 0.5,
+        "avg_latency_ms": 11.72,
+        "p95_latency_ms": 15.24,
+        "positive_queries": 112,
+        "negative_queries": 8
+      },
+      "language_breakdown": {
+        "Telugu": {
+          "count": 22,
+          "top1_accuracy": 0.9545,
+          "recall_at_3": 1.0,
+          "mrr": 0.9773
+        },
+        "English": {
+          "count": 66,
+          "top1_accuracy": 0.9242,
+          "recall_at_3": 0.9848,
+          "mrr": 0.9558
+        },
+        "Hindi": {
+          "count": 17,
+          "top1_accuracy": 0.9412,
+          "recall_at_3": 1.0,
+          "mrr": 0.9706
+        },
+        "Code-Mixed": {
+          "count": 7,
+          "top1_accuracy": 1.0,
+          "recall_at_3": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "failure_examples": [
+        {
+          "query_id": "Q002",
+          "query": "Show me the document proving that I completed my internship last summer.",
+          "language": "English",
+          "expected": [
+            "DOC001",
+            "DOC098"
+          ],
+          "predicted": [
+            "DOC035",
+            "DOC001",
+            "DOC029"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q014",
+          "query": "मुझे अपनी अंतिम सेमेस्टर की मार्कशीट चाहिए।",
+          "language": "Hindi",
+          "expected": [
+            "DOC005"
+          ],
+          "predicted": [
+            "DOC014",
+            "DOC005",
+            "DOC021"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q015",
+          "query": "Find the receipt for my laptop purchase.",
+          "language": "English",
+          "expected": [
+            "DOC069"
+          ],
+          "predicted": [
+            "DOC078",
+            "DOC077",
+            "DOC069"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q027",
+          "query": "Find the bill for my hospital visit last year.",
+          "language": "English",
+          "expected": [
+            "DOC046"
+          ],
+          "predicted": [
+            "DOC054",
+            "DOC053",
+            "DOC050"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q035",
+          "query": "Find my paid monitor receipt, not the unpaid proforma quotation.",
+          "language": "English",
+          "expected": [
+            "DOC072"
+          ],
+          "predicted": [
+            "DOC071",
+            "DOC072",
+            "DOC078"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q055",
+          "query": "నా అక్టోబర్ నెల కరెంట్ బిల్లు చూపించు.",
+          "language": "Telugu",
+          "expected": [
+            "DOC094",
+            "DOC097"
+          ],
+          "predicted": [
+            "DOC042",
+            "DOC097",
+            "DOC094"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        },
+        {
+          "query_id": "Q062",
+          "query": "నా విమాన పైలట్ లైసెన్స్ సర్టిఫికెట్ ఎక్కడ ఉంది?",
+          "language": "Telugu",
+          "expected": [],
+          "predicted": [
+            "DOC061"
+          ],
+          "reason": "False positive on negative no-match query"
+        },
+        {
+          "query_id": "Q063",
+          "query": "मेरे क्रिप्टोकरेंसी ट्रेडिंग टैक्स ऑडिट की रिपोर्ट दिखाओ।",
+          "language": "Hindi",
+          "expected": [],
+          "predicted": [
+            "DOC040"
+          ],
+          "reason": "False positive on negative no-match query"
+        },
+        {
+          "query_id": "Q065",
+          "query": "Find the property sale deed for a villa in Goa.",
+          "language": "English",
+          "expected": [],
+          "predicted": [
+            "DOC088"
+          ],
+          "reason": "False positive on negative no-match query"
+        },
+        {
+          "query_id": "Q099",
+          "query": "Show me my pharmacy bill for medicines bought in November 2025.",
+          "language": "English",
+          "expected": [
+            "DOC050"
+          ],
+          "predicted": [
+            "DOC054",
+            "DOC050",
+            "DOC053"
+          ],
+          "reason": "Expected document not ranked Top-1"
+        }
+      ],
+      "conditions": {
+        "split": "all (dev+test)",
+        "param2_used": true,
+        "model_id": "param2-embedding"
+      }
+    }
+  ]
+}
