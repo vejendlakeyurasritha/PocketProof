@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: pocketproof
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: PARAM_API_URL
+        value: https://api-3cf4b59f.bharatgen.com/v1/embeddings
+      - key: PARAM_MODEL_ID
+        value: param2-embedding
+      - key: PARAM_API_KEY
+        sync: false
