@@ -83,12 +83,17 @@ def reindex_all_consented(db: Session = Depends(get_db)) -> Dict[str, Any]:
         ref_stats = ensure_reference_embeddings(db, client)
         docs = (
             db.query(Document)
-            .filter(Document.local_only.is_(False), Document.indexing_consent.is_(True))
+            .filter(
+                Document.local_only.is_(False),
+                (Document.indexing_consent.is_(True)) | (Document.is_demo.is_(True)),
+            )
             .all()
         )
         indexed_docs = 0
         new_embeddings = 0
         for doc in docs:
+            if doc.is_demo and not doc.indexing_consent:
+                doc.indexing_consent = True
             new_embeddings += embed_single_document(db, client, doc)
             indexed_docs += 1
         return {

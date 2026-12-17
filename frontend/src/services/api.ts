@@ -226,11 +226,11 @@ export const updateSettingsApi = async (payload: Record<string, unknown>) => {
 };
 
 export const reindexAllApi = async () => {
-  const { data } = await api.post('/settings/reindex-all');
+  const { data } = await api.post('/settings/reindex-all', {}, { timeout: 180000 });
   return data;
 };
 
 export const resetDemoApi = async () => {
-  const { data } = await api.post('/settings/reset-demo');
+  const { data } = await api.post('/settings/reset-demo', {}, { timeout: 180000 });
   return data;
 };
